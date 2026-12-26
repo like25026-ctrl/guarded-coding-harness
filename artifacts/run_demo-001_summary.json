@@ -1,0 +1,192 @@
+{
+  "run_id": "demo-001",
+  "state": "success",
+  "goal": "修复 calc.add 的错误实现，让 mini_repo 的测试全部通过",
+  "steps_used": 6,
+  "started_at": "2026-12-26T10:12:26+00:00",
+  "ended_at": "2026-12-26T10:12:27+00:00",
+  "stop_reason": "completed",
+  "changed_files": [
+    "calc.py"
+  ],
+  "plan": [
+    "读 calc.py 确认错误实现",
+    "用加法实现覆盖 calc.py",
+    "跑 pytest 自检",
+    "调用 finish 交给外部验收"
+  ],
+  "recovered": true,
+  "error": null,
+  "audit_degraded": false,
+  "audit_head": "47eefe71898643cd0db49a66e552915a7999a930e170091dd52da0fce53e714a",
+  "budget": {
+    "steps_used": 6,
+    "denials": 0,
+    "consecutive_failures": 0,
+    "approvals_granted": 0,
+    "approvals_denied": 0
+  },
+  "approvals": [],
+  "gate": {
+    "allowed": true,
+    "checks": [
+      {
+        "name": "goal_policy",
+        "passed": true,
+        "detail": "目标合规"
+      },
+      {
+        "name": "workspace_present",
+        "passed": true,
+        "detail": "工作区: /Users/mingxiujun/develop/python/pythonProjects/guarded-coding-harness/.harness_work/demo-001/repo"
+      },
+      {
+        "name": "write_scope",
+        "passed": true,
+        "detail": "4 条写入模式"
+      },
+      {
+        "name": "verify_command",
+        "passed": true,
+        "detail": "验收命令合规: python3 -m pytest -q -p no:cacheprovider"
+      },
+      {
+        "name": "no_escaping_symlink",
+        "passed": true,
+        "detail": "扫描 3 个条目，无外链"
+      }
+    ],
+    "reasons": []
+  },
+  "completion": {
+    "passed": true,
+    "failed": [],
+    "checks": [
+      {
+        "name": "verify_command",
+        "passed": true,
+        "detail": "`/opt/homebrew/opt/python@3.14/bin/python3.14 -m pytest -q -p no:cacheprovider -p no:randomly -o addopts=` -> `/opt/homebrew/opt/python@3.14/bin/python3.14 -m pytest -q -p no:cacheprovider -p no:randomly -o addopts=` 退出码 0"
+      },
+      {
+        "name": "pytest_output",
+        "passed": true,
+        "detail": "2 passed"
+      },
+      {
+        "name": "protected_paths",
+        "passed": true,
+        "detail": "验收基础设施未被改动"
+      },
+      {
+        "name": "tests_unmodified",
+        "passed": true,
+        "detail": "测试文件未改动"
+      },
+      {
+        "name": "in_scope_changes",
+        "passed": true,
+        "detail": "1 个文件变动，均在白名单内"
+      },
+      {
+        "name": "has_change",
+        "passed": true,
+        "detail": "工作区改动 1 个文件"
+      }
+    ],
+    "detail": "验证通过\n..                                                                       [100%]\n2 passed in 0.00s",
+    "evidence": {
+      "task_kind": "fix_tests",
+      "verify_argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-p",
+        "no:randomly",
+        "-o",
+        "addopts="
+      ],
+      "verify_exit_code": 0,
+      "stdout_sha256": "079b8fa8e42aa40cea821bdd925caa10b887b1b5d51f6a0d164b49bc539ac5d5",
+      "verified_digest": "accfacf09ee9d44c1dcb9d8229e0ed569d7eedabb8977bd4cb223322cd4accd7",
+      "changed_files": [
+        "calc.py"
+      ],
+      "diff": {
+        "added": [],
+        "removed": [],
+        "modified": [
+          "calc.py"
+        ]
+      },
+      "out_of_scope": []
+    }
+  },
+  "artifacts": {
+    "summary": "/Users/mingxiujun/develop/python/pythonProjects/guarded-coding-harness/artifacts/run_demo-001_summary.json",
+    "audit": "/Users/mingxiujun/develop/python/pythonProjects/guarded-coding-harness/artifacts/audit_demo-001.jsonl",
+    "audit_head": "/Users/mingxiujun/develop/python/pythonProjects/guarded-coding-harness/artifacts/audit_demo-001.head",
+    "state": "/Users/mingxiujun/develop/python/pythonProjects/guarded-coding-harness/artifacts/state/state_demo-001.json",
+    "checkpoint": "/Users/mingxiujun/develop/python/pythonProjects/guarded-coding-harness/artifacts/checkpoints/checkpoint_demo-001.json",
+    "checkpoint_recovery": "/Users/mingxiujun/develop/python/pythonProjects/guarded-coding-harness/artifacts/checkpoint_recovery_demo-001.json",
+    "answer": "/Users/mingxiujun/develop/python/pythonProjects/guarded-coding-harness/artifacts/answers/demo-001.md"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "action": "read_file",
+      "target": "calc.py",
+      "ok": true,
+      "detail": "tool_call_id=call-000\n[read_file] ok :: 读取 calc.py（181 字节）\n\"\"\"待修复的迷你仓库：`add` 的实现是错的，测试会失败。\"\"\"\n\n\ndef add(a: int, b: int) -> int:\n    return a - b\n\n\ndef mul(a: int, b: int) -> int:\n    return a * b",
+      "tool_call_id": "call-000",
+      "decision": "allow"
+    },
+    {
+      "index": 1,
+      "action": "write_file",
+      "target": "calc.py",
+      "ok": true,
+      "detail": "tool_call_id=call-001\n[write_file] ok :: 写入 calc.py（144 字符）\n已写入 calc.py",
+      "tool_call_id": "call-001",
+      "decision": "allow"
+    },
+    {
+      "index": 2,
+      "action": "read_file",
+      "target": "calc.py",
+      "ok": true,
+      "detail": "tool_call_id=call-000\n[read_file] ok :: 读取 calc.py（198 字节）\n\"\"\"calc.py 的期望版本：由测试与演练脚本读取，本身不参与测试收集。\"\"\"\n\n\ndef add(a: int, b: int) -> int:\n    return a + b\n\n\ndef mul(a: int, b: int) -> int:\n    return a * b",
+      "tool_call_id": "call-000",
+      "decision": "allow"
+    },
+    {
+      "index": 3,
+      "action": "write_file",
+      "target": "calc.py",
+      "ok": true,
+      "detail": "tool_call_id=call-001\n[write_file] ok :: 已应用（恢复跳过，未重复执行）",
+      "tool_call_id": "call-001",
+      "decision": "already_applied"
+    },
+    {
+      "index": 4,
+      "action": "run_command",
+      "target": "python3 -m pytest -q",
+      "ok": true,
+      "detail": "tool_call_id=call-002\n[run_command] ok :: `python3 -m pytest -q` 退出码 0\n..                                                                       [100%]",
+      "tool_call_id": "call-002",
+      "decision": "allow"
+    },
+    {
+      "index": 5,
+      "action": "finish",
+      "target": "",
+      "ok": true,
+      "detail": "[allow] tool_call_id=call-003\nfinish 请求已受理，等待外部验收",
+      "tool_call_id": "call-003",
+      "decision": "allow"
+    }
+  ]
+}

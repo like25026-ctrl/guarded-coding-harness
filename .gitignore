@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# 测试与运行缓存
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Harness 运行时缓存（artifacts 里的演示证据会保留）
+.harness_work/
+.tmp/
+.home/
+artifacts/locks/
+
+# 系统
+.DS_Store
+
+# IDE
+.idea/
+.vscode/

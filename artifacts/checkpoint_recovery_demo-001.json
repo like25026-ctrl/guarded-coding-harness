@@ -1,0 +1,8 @@
+{
+  "run_id": "demo-001",
+  "seq": 2,
+  "status": "clean",
+  "source": "primary",
+  "note": "主文件校验通过",
+  "recovered_at": "2026-12-26T10:12:26+00:00"
+}

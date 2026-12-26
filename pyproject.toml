@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "guarded-coding-harness"
+version = "0.1.0"
+description = "给代码生成 Agent 套上五道闸门的受控执行外壳，上游 smolagents 仅作为可选适配器"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+agent = ["smolagents"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["live: 需要真实模型与凭据，默认跳过"]
